@@ -131,7 +131,7 @@ adnshu.github.io.
 200
 <b>$</b> echo | openssl s_client -servername dnshu.xyz.ci \
     -connect dnshu.xyz.ci:443 2>/dev/null | openssl x509 -noout -subject
-subject= /CN=*.github.io   <b># 证书还在签，属正常</b></code></pre>
+subject= /CN=*.github.io   <b># 卡住：这不是排队，是签发失败</b></code></pre>
 
       <h2>gotchas</h2>
       <div class="grid">
@@ -145,7 +145,7 @@ subject= /CN=*.github.io   <b># 证书还在签，属正常</b></code></pre>
         <div class="item"><b>08 编辑器焦点错位</b><span>先打探针文本确认焦点，再全选粘贴。</span></div>
         <div class="item"><b>09 快捷键格式</b><span>组合键写成按键数组，字符串会报 unsupported key。</span></div>
         <div class="item"><b>10 滚动超时</b><span>改为点击空白处 + End 键。</span></div>
-        <div class="item"><b>11 证书排队</b><span>未签发时 https 返回 *.github.io，Chrome 白屏；先用 http。</span></div>
+        <div class="item"><b>11 证书签不出</b><span>Pages 报 Certificate Request Error，非排队；改整域 NS 到 Cloudflare 签边缘证书，源站走 HTTP。</span></div>
         <div class="item"><b>12 代理 fake-IP</b><span>本机解析可能变 198.18.0.x，验证走公共 DNS。</span></div>
       </div>
 
